@@ -106,8 +106,8 @@ class AboutView extends ConsumerWidget {
         _buildLinkItem(
           leading: buildLeading(AppGlyphs.cpu),
           title: appLocalizations.core,
-          url: 'https://github.com/concord-net/concord',
-          label: 'github.com/concord-net/concord',
+          url: 'https://github.com/AlisanX17/leonida',
+          label: 'github.com/AlisanX17/leonida',
         ),
         _buildLinkItem(
           leading: buildLeading(AppGlyphs.layers),
@@ -289,44 +289,68 @@ class _LeonidaCapsule extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = context.colorScheme.brightness == Brightness.dark;
-    return Container(
-      height: 168,
-      constraints: const BoxConstraints(maxWidth: 420),
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(32),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: dark
-              ? const [Color(0xFF070708), Color(0xFF2A2A2E), Color(0xFF0C0C0D)]
-              : const [Color(0xFF8E2A9E), Color(0xFFFF4FA8), Color(0xFFFFC27A)],
+    Widget panel(List<Color> colors) => Expanded(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(28),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: colors,
+          ),
         ),
       ),
-      child: const SizedBox(
-        width: 260,
-        height: 76,
-        child: LiquidGlass(
-          style: LiquidGlassStyle(
-            tint: Color(0x14FFFFFF),
-            blur: 1,
-            refraction: 80,
-            bevel: 28,
-            rim: 1,
-            dispersion: 0.6,
+    );
+    return Container(
+      height: 220,
+      constraints: const BoxConstraints(maxWidth: 420),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Positioned.fill(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 10,
+              children: [
+                panel(
+                  dark
+                      ? const [Color(0xFF050506), Color(0xFF3A3A3E)]
+                      : const [Color(0xFF6A0F5C), Color(0xFFFF4FA8), Color(0xFFFFB15C)],
+                ),
+                panel(
+                  dark
+                      ? const [Color(0xFF48484C), Color(0xFF0C0C0D)]
+                      : const [Color(0xFF7B4FD1), Color(0xFFFF9ECF), Color(0xFFFFF3E6)],
+                ),
+              ],
+            ),
           ),
-          child: Center(
-            child: Text(
-              appName,
-              style: TextStyle(
-                color: Color(0xFFFFFFFF),
-                fontSize: 36,
-                fontStyle: FontStyle.italic,
-                fontWeight: FontWeight.w300,
+          const SizedBox(
+            width: 320,
+            height: 78,
+            child: LiquidGlass(
+              style: LiquidGlassStyle(
+                tint: Color(0x14FFFFFF),
+                blur: 1,
+                refraction: 80,
+                bevel: 28,
+                rim: 1,
+                dispersion: 0.6,
+              ),
+              child: Center(
+                child: Text(
+                  appName,
+                  style: TextStyle(
+                    color: Color(0xFFFFFFFF),
+                    fontSize: 40,
+                    fontStyle: FontStyle.italic,
+                    fontWeight: FontWeight.w300,
+                  ),
+                ),
               ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }

@@ -151,6 +151,7 @@ extension LocaleL10n on Locale {
       'en' => appLocalizations.en,
       'es' => appLocalizations.es,
       'fr' => appLocalizations.fr,
+      'fa' => appLocalizations.fa,
       'ja' => appLocalizations.ja,
       'ko' => appLocalizations.ko,
       'ru' => appLocalizations.ru,

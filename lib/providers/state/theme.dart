@@ -35,7 +35,6 @@ class DynamicColor extends _$DynamicColor {
   }
 }
 
-@riverpod
 /// Leonida's two themes: Barbie (light) and Matte (dark).
 final _barbie =
     seededColorScheme(
@@ -103,6 +102,7 @@ final _matte =
       inversePrimary: const Color(0xFF48484A),
     );
 
+@riverpod
 ColorScheme genColorScheme(
   Ref ref,
   Brightness brightness, {

@@ -23,9 +23,12 @@ final _appThemes = <Brightness, ({Object inputs, ThemeData theme})>{};
 
 ThemeData watchAppTheme(WidgetRef ref, Brightness brightness) {
   final locale = ref.watch(appSettingProvider.select((state) => state.locale));
-  final fontFamily = ref.watch(
+  final chosenFont = ref.watch(
     themeSettingProvider.select((state) => state.fontFamily),
   );
+  final fontFamily =
+      chosenFont ??
+      (getLocaleForString(locale)?.languageCode == 'fa' ? 'Vazirmatn' : null);
   final colorScheme = ref.watch(genColorSchemeProvider(brightness));
   final locales = [
     ?getLocaleForString(locale),
