@@ -147,4 +147,3 @@ Brightness currentBrightness(Ref ref) {
     ThemeMode.dark => Brightness.dark,
   };
 }
-
