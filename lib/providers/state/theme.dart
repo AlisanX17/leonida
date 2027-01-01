@@ -36,62 +36,78 @@ class DynamicColor extends _$DynamicColor {
 }
 
 @riverpod
+/// Leonida's two themes: Barbie (light) and Matte (dark).
+final _barbie = seededColorScheme(
+  seedColor: const Color(0xFFE0218A),
+  brightness: Brightness.light,
+  style: ColorStyle.vivid,
+).copyWith(
+  primary: const Color(0xFFD6187F),
+  onPrimary: const Color(0xFFFFFFFF),
+  primaryContainer: const Color(0xFFFFD1E8),
+  onPrimaryContainer: const Color(0xFF5A0033),
+  primaryFixed: const Color(0xFFFFD1E8),
+  secondary: const Color(0xFFB83D8E),
+  secondaryContainer: const Color(0xFFFFDDF0),
+  onSecondaryContainer: const Color(0xFF5A0033),
+  tertiary: const Color(0xFF8E4FD1),
+  tertiaryContainer: const Color(0xFFEEDCFF),
+  onTertiaryContainer: const Color(0xFF35105E),
+  surface: const Color(0xFFFFF0F7),
+  surfaceBright: const Color(0xFFFFFAFC),
+  surfaceContainerLowest: const Color(0xFFFFFFFF),
+  surfaceContainerLow: const Color(0xFFFFF8FB),
+  surfaceContainer: const Color(0xFFFFE6F2),
+  surfaceContainerHigh: const Color(0xFFFFDBEC),
+  surfaceContainerHighest: const Color(0xFFFFD0E6),
+  onSurface: const Color(0xFF3D0A25),
+  onSurfaceVariant: const Color(0xFF8A3E66),
+  outline: const Color(0xFFB96A94),
+  outlineVariant: const Color(0xFFF5BFDA),
+  inverseSurface: const Color(0xFF3D0A25),
+  onInverseSurface: const Color(0xFFFFF0F7),
+  inversePrimary: const Color(0xFFFF9ECF),
+);
+
+final _matte = seededColorScheme(
+  seedColor: const Color(0xFF8E8E93),
+  brightness: Brightness.dark,
+  style: ColorStyle.vivid,
+).copyWith(
+  primary: const Color(0xFFF2F2F2),
+  onPrimary: const Color(0xFF0C0C0D),
+  primaryContainer: const Color(0xFF2C2C2E),
+  onPrimaryContainer: const Color(0xFFFFFFFF),
+  primaryFixed: const Color(0xFFF2F2F2),
+  secondary: const Color(0xFFBDBDC2),
+  secondaryContainer: const Color(0xFF262628),
+  onSecondaryContainer: const Color(0xFFF5F5F7),
+  tertiary: const Color(0xFFD1D1D6),
+  tertiaryContainer: const Color(0xFF303033),
+  onTertiaryContainer: const Color(0xFFFFFFFF),
+  surface: const Color(0xFF0C0C0D),
+  surfaceBright: const Color(0xFF2C2C2E),
+  surfaceContainerLowest: const Color(0xFF080809),
+  surfaceContainerLow: const Color(0xFF131314),
+  surfaceContainer: const Color(0xFF18181A),
+  surfaceContainerHigh: const Color(0xFF202022),
+  surfaceContainerHighest: const Color(0xFF2A2A2D),
+  onSurface: const Color(0xFFF5F5F7),
+  onSurfaceVariant: const Color(0xFFA1A1A6),
+  outline: const Color(0xFF636366),
+  outlineVariant: const Color(0xFF2C2C2E),
+  inverseSurface: const Color(0xFFF5F5F7),
+  onInverseSurface: const Color(0xFF0C0C0D),
+  inversePrimary: const Color(0xFF48484A),
+);
+
 ColorScheme genColorScheme(
   Ref ref,
   Brightness brightness, {
   Color? color,
   bool ignoreConfig = false,
   bool? pureBlack,
-}) {
-  final themeSetting = ref.watch(
-    themeSettingProvider.select(
-      (state) => (
-        primaryColor: state.primaryColor,
-        colorStyle: state.colorStyle,
-        pureBlack: state.pureBlack,
-      ),
-    ),
-  );
-  final dynamicColor = ref.watch(dynamicColorProvider);
-  final Color seedColor;
-  if (color == null &&
-      (ignoreConfig == true || themeSetting.primaryColor == null)) {
-    seedColor = dynamicColor.seedOf(brightness);
-  } else {
-    seedColor = color ?? Color(themeSetting.primaryColor!);
-  }
-  return _cachedColorScheme(
-    seedColor,
-    brightness,
-    themeSetting.colorStyle,
-    pureBlack ?? themeSetting.pureBlack,
-  );
-}
-
-const _maxCachedColorSchemes = 64;
-
-final _colorSchemes = <(Color, Brightness, ColorStyle, bool), ColorScheme>{};
-
-ColorScheme _cachedColorScheme(
-  Color seedColor,
-  Brightness brightness,
-  ColorStyle style,
-  bool pureBlack,
-) {
-  final key = (seedColor, brightness, style, pureBlack);
-  final colorScheme =
-      _colorSchemes.remove(key) ??
-      seededColorScheme(
-        seedColor: seedColor,
-        brightness: brightness,
-        style: style,
-      ).toPureBlack(pureBlack);
-  _colorSchemes[key] = colorScheme;
-  if (_colorSchemes.length > _maxCachedColorSchemes) {
-    _colorSchemes.remove(_colorSchemes.keys.first);
-  }
-  return colorScheme;
-}
+}) => brightness == Brightness.light ? _barbie : _matte;
 
 @riverpod
 ({int light, int dark}) pageColors(Ref ref) {

@@ -551,7 +551,7 @@ _ThemeProps _$ThemePropsFromJson(Map<String, dynamic> json) => _ThemeProps(
       ListStyle.divided,
   liquidGlass:
       $enumDecodeNullable(_$LiquidGlassModeEnumMap, json['liquidGlass']) ??
-      LiquidGlassMode.none,
+      LiquidGlassMode.ultra,
   textScale: json['textScale'] == null
       ? const TextScale()
       : TextScale.fromJson(json['textScale'] as Map<String, dynamic>),

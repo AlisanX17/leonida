@@ -8,7 +8,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'font_family.dart';
-import 'theme_color.dart';
 import 'theme_choice.dart';
 import 'theme_preview.dart';
 import 'theme_section.dart';
@@ -31,10 +30,6 @@ class ThemeView extends StatelessWidget {
           const ThemeLivePreview(),
           const SizedBox(height: infoSectionSpacing),
           const _ThemeModeItem(),
-          const SizedBox(height: infoSectionSpacing),
-          const _PureBlackItem(),
-          const SizedBox(height: infoSectionSpacing),
-          const ThemePrimaryColorItem(),
           const SizedBox(height: infoSectionSpacing),
           const _NavigationBarItem(),
           const SizedBox(height: infoSectionSpacing),
@@ -91,12 +86,12 @@ class _ThemeModeItem extends ConsumerWidget {
         ),
         PreviewChoice(
           value: ThemeMode.light,
-          label: appLocalizations.light,
+          label: 'Barbie',
           pictogram: MiniScreenThumb(screen: light),
         ),
         PreviewChoice(
           value: ThemeMode.dark,
-          label: appLocalizations.dark,
+          label: 'Matte',
           pictogram: MiniScreenThumb(screen: dark),
         ),
       ],
@@ -104,53 +99,6 @@ class _ThemeModeItem extends ConsumerWidget {
         ref
             .read(themeSettingProvider.notifier)
             .update((state) => state.copyWith(themeMode: value));
-      },
-    );
-  }
-}
-
-class _PureBlackItem extends ConsumerWidget {
-  const _PureBlackItem();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final appLocalizations = context.appLocalizations;
-    final pureBlack = ref.watch(
-      themeSettingProvider.select((state) => state.pureBlack),
-    );
-    final floatingBar = ref.watch(floatingBarProvider);
-    final liquidGlass = ref.watch(hasLiquidGlassProvider);
-    Widget preview(bool pureBlack) => MiniScreenThumb(
-      screen: MiniScreen(
-        colorScheme: ref.watch(
-          genColorSchemeProvider(Brightness.dark, pureBlack: pureBlack),
-        ),
-        floatingBar: floatingBar,
-        liquidGlass: liquidGlass,
-      ),
-    );
-    return PreviewChoiceGroup<bool>(
-      info: Info(
-        label: appLocalizations.pureBlackMode,
-        glyph: AppGlyphs.pureBlack,
-      ),
-      value: pureBlack,
-      choices: [
-        PreviewChoice(
-          value: false,
-          label: appLocalizations.standard,
-          pictogram: preview(false),
-        ),
-        PreviewChoice(
-          value: true,
-          label: appLocalizations.pureBlack,
-          pictogram: preview(true),
-        ),
-      ],
-      onChanged: (value) {
-        ref
-            .read(themeSettingProvider.notifier)
-            .update((state) => state.copyWith(pureBlack: value));
       },
     );
   }

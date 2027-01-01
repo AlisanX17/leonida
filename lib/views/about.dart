@@ -115,12 +115,6 @@ class AboutView extends ConsumerWidget {
           url: 'https://github.com/chen08209/prism_ui',
           label: 'github.com/chen08209/prism_ui',
         ),
-        _buildLinkItem(
-          leading: buildLeading(AppGlyphs.send),
-          title: 'Telegram',
-          url: 'https://t.me/FlClash',
-          label: 't.me/FlClash',
-        ),
       ],
     );
   }
@@ -231,9 +225,6 @@ class _AboutHero extends StatelessWidget {
     required this.onEnterDeveloperMode,
   });
 
-  static const _logoSize = 96.0;
-  static const _logoInset = 14.0;
-
   @override
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
@@ -244,26 +235,9 @@ class _AboutHero extends StatelessWidget {
         children: [
           _DeveloperModeDetector(
             onEnterDeveloperMode: onEnterDeveloperMode,
-            child: DecoratedBox(
-              decoration: ShapeDecoration(
-                color: context.raisedSurfaceLevel.colorOf(colorScheme),
-                shape: AppShape.all(AppCorner.fit(_logoSize)),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(_logoInset),
-                child: Image.asset(
-                  'assets/images/icon.png',
-                  width: _logoSize - _logoInset * 2,
-                  height: _logoSize - _logoInset * 2,
-                ),
-              ),
-            ),
+            child: const _LeonidaCapsule(),
           ),
           const SizedBox(height: 20),
-          Text(
-            appName,
-            style: AppTextStyle.title2.of(context, emphasized: true),
-          ),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
@@ -303,6 +277,56 @@ class _AboutHero extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// A glass lens over the Leonida sunset.
+class _LeonidaCapsule extends StatelessWidget {
+  const _LeonidaCapsule();
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = context.colorScheme.brightness == Brightness.dark;
+    return Container(
+      height: 168,
+      constraints: const BoxConstraints(maxWidth: 420),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(32),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: dark
+              ? const [Color(0xFF070708), Color(0xFF2A2A2E), Color(0xFF0C0C0D)]
+              : const [Color(0xFF8E2A9E), Color(0xFFFF4FA8), Color(0xFFFFC27A)],
+        ),
+      ),
+      child: const SizedBox(
+        width: 260,
+        height: 76,
+        child: LiquidGlass(
+          style: LiquidGlassStyle(
+            tint: Color(0x14FFFFFF),
+            blur: 1,
+            refraction: 80,
+            bevel: 28,
+            rim: 1,
+            dispersion: 0.6,
+          ),
+          child: Center(
+            child: Text(
+              appName,
+              style: TextStyle(
+                color: Color(0xFFFFFFFF),
+                fontSize: 36,
+                fontStyle: FontStyle.italic,
+                fontWeight: FontWeight.w300,
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

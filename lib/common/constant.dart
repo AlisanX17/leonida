@@ -9,7 +9,7 @@ import 'layout.dart';
 import 'system.dart';
 
 /// Subscription servers match it in the User-Agent.
-const appName = 'FlClash';
+const appName = 'Leonida';
 
 /// The status card's glow while su is granted stays off until the card shows
 /// something that needs root again.
@@ -77,7 +77,7 @@ const mitmModuleUserAgents = {
 
 const localhost = '127.0.0.1';
 const bootRecordKey = 'boot_record';
-const repository = 'concord-net/FlClash';
+const repository = 'AlisanX17/leonida';
 const maxMobileWidth = 600;
 const maxLaptopWidth = 840;
 const defaultTestUrl = 'https://www.gstatic.com/generate_204';

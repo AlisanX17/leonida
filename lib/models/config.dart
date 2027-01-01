@@ -436,7 +436,7 @@ abstract class ThemeProps with _$ThemeProps {
     @Default(false) bool sidebarBlur,
     @Default(false) bool filledPrefixIcons,
     @Default(ListStyle.divided) ListStyle listStyle,
-    @Default(LiquidGlassMode.none) LiquidGlassMode liquidGlass,
+    @Default(LiquidGlassMode.ultra) LiquidGlassMode liquidGlass,
     @Default(TextScale()) TextScale textScale,
     // `fontFamily` held the names of a removed enum, which old configs may
     // still carry.
